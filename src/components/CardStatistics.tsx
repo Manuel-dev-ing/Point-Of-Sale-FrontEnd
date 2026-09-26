@@ -12,7 +12,7 @@ type CardStatisticsProps = {
 
 export default function CardStatistics({label, value, Icon, iconColor, variant = "w-80", className} : CardStatisticsProps) {
 
-    const baseStyles = "flex items-center gap-2 border border-gray-300 p-3 bg-white mt-4 rounded"
+    const baseStyles = "flex items-center gap-4 border border-gray-300 p-3 bg-white mt-4 rounded"
     const styles = className ? className : baseStyles
   
     
@@ -21,11 +21,14 @@ export default function CardStatistics({label, value, Icon, iconColor, variant =
             <div className={`${styles} ${variant}`}>
                 {/* <Package size={20} color='#4573a1' /> */}
                 {Icon && (
-                    <Icon size={20} color={iconColor} />
+                    <div className='p-2.5 rounded bg-[#e0e6eb] '>
+                        <Icon size={20} color={iconColor} />
+                         
+                    </div>
                 )}
                 
                 <div className='flex flex-col'>
-                    <p className='text-gray-500 text-sm font-normal'>{label}</p>
+                    <p className='text-gray-700 text-sm font-normal'>{label}</p>
                     <span className='font-bold text-2xl text-gray-800'>{ value }</span>
                 </div>
 
