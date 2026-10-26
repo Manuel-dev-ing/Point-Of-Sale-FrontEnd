@@ -1,5 +1,5 @@
 import z, { number, string } from "zod"
-import { type LucideIcon } from 'lucide-react';
+import { FileChartColumn, type LucideIcon } from 'lucide-react';
 
 //Categories
 const categories = z.object({
@@ -98,6 +98,13 @@ const detalleVenta = z.object({
     total: z.number()
 })
 
+const detallesVentas = z.object({
+    producto: z.string(),
+    cantidad: z.number(),
+    precio: z.number(),
+    total: z.number()
+})
+
 export const venta = z.object({
     idUsuario: z.number(),
     idCliente: z.number(),
@@ -106,6 +113,19 @@ export const venta = z.object({
     total: z.number(),
     detalleVenta: z.array(detalleVenta)
 })
+
+export const ventas = z.object({
+
+    id: z.number(),
+    folio: z.string(),
+    fecha: z.string(),
+    cliente: z.string(),
+    productos: z.number(),
+    total: z.number(),
+    detalleVenta: z.array(detallesVentas)
+
+})
+
 
 const compra = z.object({
     idUsuario: z.number(),
@@ -301,6 +321,10 @@ export type ProductFormData = Pick<ProductData, 'nombre' | 'idCategoria' | 'prec
 
 //Ventas
 export type Venta = z.infer<typeof venta>
+export const ventasSchema = z.array(ventas)
+export type Ventas = z.infer<typeof ventas>
+export type detallesVentas = z.infer<typeof detallesVentas>
+
 
 //Datos Venta
 export type SaleData = z.infer<typeof datosVenta>

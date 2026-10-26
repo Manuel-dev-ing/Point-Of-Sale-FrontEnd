@@ -15,7 +15,7 @@ type AdminLayoutProps = {
 //lista de opciones ventas 
 const list = [
     {icon: ShoppingCartPlus, name: "Crear venta", path: "/sales"},
-    {icon: ClipboardList, name: "Listado de ventas", path: "/sales"},
+    {icon: ClipboardList, name: "Listado de ventas", path: "/sales-recorded"},
 ]
 
 
