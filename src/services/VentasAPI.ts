@@ -12,11 +12,9 @@ export async function getSales(pagina : number, recordsPorPagina : number){
         });
         
         const totalRegistros = Number(response.headers['cantidad-total-registros'])
-
         localStorage.setItem('totalRegistros', JSON.stringify(totalRegistros))
 
         const resultado = ventasSchema.safeParse(response.data)
-        console.log(resultado);
         
 
         if (resultado.success) {

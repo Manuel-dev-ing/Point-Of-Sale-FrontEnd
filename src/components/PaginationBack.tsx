@@ -37,8 +37,8 @@ export default function PaginationBack({pagina, setPagina, recordsPorPagina} : P
     
     return (
         <>
-            <nav aria-label="Page navigation example" className='mt-2 '>
-                <ul className="inline-flex -space-x-px text-base mb-5">
+            <nav aria-label="Page navigation example" className='mt-2'>
+                <ul className="flex flex-wrap gap-0.5 p-0.5 -space-x-px text-base">
                     <li>
                         <button disabled={arrNums.length - (arrNums.length -1) === pagina ? true : false} className={`flex items-center justify-center px-3 h-8 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700 cursor-pointer ${pagina === arrNums.length - (arrNums.length -1) ? 'disabled:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50' : ''} `} 
                         onClick={() => handleClickAnterior(pagina-1)}>

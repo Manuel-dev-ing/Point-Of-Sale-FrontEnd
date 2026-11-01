@@ -193,12 +193,12 @@ export default function ConsultSales() {
                         </tbody>
                     </table>
                 </div>
+                <PaginationBack 
+                    pagina={pagina}
+                    recordsPorPagina={recordsPorPagina}
+                    setPagina={setPagina}
+                /> 
             </div>    
-            <PaginationBack 
-                pagina={pagina}
-                recordsPorPagina={recordsPorPagina}
-                setPagina={setPagina}
-            /> 
             <ModalDetalleVenta isOpen={open} setIsOpen={setIsOpen} detallesVenta={detalleVenta} />
 
         </>
