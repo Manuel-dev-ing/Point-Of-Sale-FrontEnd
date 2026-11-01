@@ -57,11 +57,10 @@ export default function ConsultSales() {
     }
 
     const handleChangeBuscar = (e: React.ChangeEvent<HTMLInputElement>) => {
-        console.log(e.target.value);
-        // let valor = e.target.value
+        let valor = e.target.value
 
-        // const resultado = data?.filter( x => x.nombre.includes(valor) || x.codigoBarras.includes(valor))
-        // setProducts(resultado)
+        const resultado = data?.filter( x => x.folio.includes(valor) || x.cliente.includes(valor))
+        setVentas(resultado)
     }
 
     const handleClickDetalle = (data: detallesVentas[]) => {
@@ -106,27 +105,7 @@ export default function ConsultSales() {
                 <div className=' flex gap-3 justify-between'>
 
                     <SearchInput handleChangeBuscar={handleChangeBuscar} />
-
-                    <div className='relative w-full max-w-[170px]'>
-                        
-                        <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                            <CalendarDays size={16} color='#6c7c93' />
-                        </div>
-
-
-                        <input 
-                        className='w-full text-gray-700 text-sm border border-gray-300 rounded-md p-3 ps-10 py-2.5 focus:border-[#4573a1] focus:border-2 outline-none' type="date" name="" id="" />
-                    </div>
-                    <div className='relative w-full max-w-[170px]'>
-                        
-                        <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                            <CalendarDays size={16} color='#6c7c93' />
-                        </div>
-
-
-                        <input 
-                        className='w-full text-gray-700 text-sm border border-gray-300 rounded-md p-3 ps-10 py-2.5 focus:border-[#4573a1] focus:border-2 outline-none' type="date" name="" id="" />
-                    </div>
+                    
                 </div>
             </div>
 
