@@ -120,10 +120,10 @@ export default function ProductsView() {
             <div className='flex items-center justify-between'>
                 <h1 className='text-2xl font-bold text-gray-700'>Gestion de Productos</h1>
 
-                <Link to={'/products/add'} type="button" className="flex items-center gap-4 text-white cursor-pointer btn-blue font-medium rounded text-sm px-5 py-2.5">
-                    <Plus size={17} />
-                    Agregar Producto
-                </Link>
+                    <Link to={'/products/add'} type="button" className="flex items-center gap-4 text-white cursor-pointer btn-blue font-medium rounded text-sm px-5 py-2.5">
+                        <Plus size={17} />
+                        Agregar Producto
+                    </Link>
             
             </div>
 
