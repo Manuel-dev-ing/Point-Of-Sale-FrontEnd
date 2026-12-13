@@ -4,8 +4,8 @@ import { usePosNetStore } from "../store";
 import type { AuthUser, HistorialCompras, ResumenVenta } from "../types";
 import { array, object } from "zod";
 
-export const numeroVenta = () => {
-  const venta : number = 123
+export const numeroCorrelativo = (num : number, tipo: string) => {
+  const venta : number = num
 
   let numero = venta === 0 ? venta + 1 : venta
   let venta_numero = numero.toString() 
@@ -28,12 +28,22 @@ export const numeroVenta = () => {
   if (arr.length >= venta_numero.length) {
     
     for (let i = 0; i < venta_numero.length; i++) {
-      arr[(last_position-(venta_numero.length - 1)) + i] = venta_numero[i]
+      arr[(last_position-(venta_numero.length - 1)) + i] = venta_numero[i]//8
       
     }
+
+    switch (tipo) {
+      case "compra":
+          result = "COMP-"+arr.join("")
+        break;
+      case "venta":
+          result = "VTA-"+arr.join("")
+        break  
+      default:
+      break;
+    }
     
-    result = "VTA-"+arr.join("")
-    
+    //['0', '0', '0', '0', '0','0', '1', '2', '3']
   }
 
   return result
@@ -91,13 +101,37 @@ export function calcularResta(total: number, recibe: number) : number {
 
 export function calcularIVA(numero:number) : number {
     
-    const iva : number = 16
+  const iva : number = 16
 
-    const resultado = (numero * iva)
+  const resultado = (numero * iva)
 
-    let total_iva = resultado / 100
+  let total_iva = resultado / 100
 
-    return total_iva
+  return total_iva
+}
+
+export const tipoEstado = (estado: string) => {
+
+  let tipo : string = "bg-yellow-500"
+  
+  switch (estado) {
+      case "pendiente":
+          tipo = "bg-yellow-500"
+          break;
+      case "cancelado":
+          tipo = "bg-red-900"
+          break;
+      case "recibido":
+          tipo = "bg-green-800"
+          break;        
+  
+      default:
+          tipo = "bg-yellow-500"
+          break;
+  }
+
+  return tipo;
+
 }
 
 export function decodeJwt(token: string) {

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { calcularResta, numeroVenta } from '../../helpers'
+import { calcularResta, numeroCorrelativo } from '../../helpers'
 import type { AuthUser, SaleData } from '../../types'
 import { useMutation } from '@tanstack/react-query'
 import { create_venta } from '../../services/VentasAPI'
@@ -14,10 +14,11 @@ type ModalChangeProductProps = {
   total: number
   dataVenta: SaleData[]
   idCliente: string
+  datatotalVentas: number | undefined
   
 }
 
-export default function ModalCobrar({cobrar, setCobrar, total, dataVenta, idCliente} : ModalChangeProductProps) {
+export default function ModalCobrar({cobrar, setCobrar, total, dataVenta, idCliente, datatotalVentas} : ModalChangeProductProps) {
   const [recibe, setRecibe] = useState<number>(0)
   const [nameSales, setNameSales] = useState<string>('sales')
   
@@ -72,7 +73,7 @@ export default function ModalCobrar({cobrar, setCobrar, total, dataVenta, idClie
     const venta = {
       idUsuario: dataAuthProfileUser.id,
       idCliente: Number(idCliente),
-      numeroVenta: numeroVenta()!,
+      numeroVenta: numeroCorrelativo(datatotalVentas!, "venta")!,
       subTotal: total,
       total: total,
       detalleVenta: detalleVenta

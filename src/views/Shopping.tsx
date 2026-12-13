@@ -8,7 +8,7 @@ import { getProveedores } from '../services/ProveedoresAPI'
 import { usePosNetStore } from '../store'
 import type { AuthUser, ComprasData, Product } from '../types'
 import { getAllProducts } from '../services/ProductsAPI'
-import { calcularIVA } from '../helpers'
+import { calcularIVA, numeroCorrelativo } from '../helpers'
 import { createCompra, totalCompras } from '../services/ComprasAPI'
 
 export default function Shopping() {
@@ -28,7 +28,7 @@ export default function Shopping() {
     const dataAuthProfileUser = usePosNetStore((state) => state.dataAuthProfileUser as AuthUser)
     const setIdProvedor = usePosNetStore((state) => state.setIdProvedor)    
 
-    const { data: dataTotalCompras, isLoading: isLoadingTotalCompras } = useQuery({
+    const { data: dataTotalCompras, isLoading: isLoadingTotalCompras } = useQuery<number>({
         queryFn: totalCompras,
         queryKey: ["totalCompras"]
 
@@ -113,7 +113,8 @@ export default function Shopping() {
         const compra = {
             idUsuario: dataAuthProfileUser.id,
             idProveedor: Number(proveedor),
-            numeroCompra: 1,
+            idEstado: 3,
+            numeroCompra: numeroCorrelativo(dataTotalCompras!, "compra")!,
             subTotal: total,
             total: (calcularIVA(total) + total),
             DetalleCompra: detalleCompra
@@ -210,7 +211,7 @@ export default function Shopping() {
     return (
         <>
             <div className='bg-gradient-to-r from-[#4c78a5] to-[#688cb1]/50 to-70% py-1 px-2'>
-                <p className='text-white font-medium font-sans'>Compra No. {dataTotalCompras + 1}</p>
+                <p className='text-white font-medium font-sans'>Compra No. {dataTotalCompras}</p>
             </div>
             <div className='py-1 pl-18 flex items-center gap-2'>
                 <label className='text-gray-700 font-medium text-sm flex gap-2' htmlFor="proveedor">
