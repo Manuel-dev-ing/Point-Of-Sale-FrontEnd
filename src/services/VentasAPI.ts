@@ -35,7 +35,9 @@ export async function totalVentas() {
 
     try {
         const response = await api.get('/ventas/totalVentas')
-        return response.data
+        const total = response.data + 1
+        
+        return total
 
 
     } catch (error) {
