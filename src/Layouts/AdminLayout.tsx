@@ -1,5 +1,5 @@
 
-import { ChartColumn, ChevronDown, ClipboardList, FolderOpen, LayoutDashboard, LogOut, Package, PanelLeft, Settings, ShoppingBag, ShoppingCart, ShoppingCartPlus, UserCog, Users, Warehouse } from 'lucide-react'
+import { ChartColumn, ChevronDown, ClipboardList, FolderOpen, LayoutDashboard, LogOut, Package, PanelLeft, ReceiptText, Settings, ShoppingBag, ShoppingBasket, ShoppingCart, ShoppingCartPlus, UserCog, Users, Warehouse } from 'lucide-react'
 import { ToastContainer } from 'react-toastify'
 
 import { Link, Navigate, Outlet, useNavigate } from 'react-router-dom'
@@ -15,9 +15,13 @@ type AdminLayoutProps = {
 //lista de opciones ventas 
 const list = [
     {icon: ShoppingCartPlus, name: "Crear venta", path: "/sales"},
-    {icon: ClipboardList, name: "Listado de ventas", path: "/sales-recorded"},
+    {icon: ReceiptText, name: "Listado de ventas", path: "/sales-recorded"},
 ]
 
+const listCompras = [
+    {icon: ShoppingBag, name: "Compras", path: "/shopping"},
+    {icon: ClipboardList, name: "Ordenes de Compra", path: "/purchase-orders"},
+]
 
 export default function AdminLayout({user} : AdminLayoutProps) {
     
@@ -80,6 +84,14 @@ export default function AdminLayout({user} : AdminLayoutProps) {
                                                 name='Ventas' 
                                                 list={list}    
                                             />
+
+                                            {/* component list compras */}
+                                            <ListOptions 
+                                                icon={ShoppingBasket}
+                                                name='Compras'
+                                                list={listCompras}
+                                            />
+                                            
                                             <li>
                                                 <Link to={'/shopping'} target='_blank' className="flex items-center p-2 rounded-lg hover:bg-gray-100  group">
                                                     <ShoppingBag

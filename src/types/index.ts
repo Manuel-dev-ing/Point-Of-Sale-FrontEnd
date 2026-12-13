@@ -88,6 +88,35 @@ const datosCompras = z.object({
     subTotal: z.number()
 })
 
+// list compras
+const detalleListCompra = z.object({
+    id: z.number(),
+    producto: z.string(),
+    cantidad: z.number(),
+    precio: z.number(),
+    total: z.number(),
+    
+})
+
+const dataDetalleCompra = z.object({
+    numCompra: z.string(),
+    proveedor: z.string(),
+    fecha: z.string(),
+    estado: z.string()
+})
+
+const listCompra = z.object({
+    id: z.number(),
+    usuario: z.string().nullable(),
+    numCompra: z.string(),
+    proveedor: z.string(),
+    fecha: z.string(),
+    productos: z.number(),
+    total: z.number(),
+    estado: z.string(),
+    detallesCompras: z.array(detalleListCompra)
+})
+
 
 
 //schema ventas
@@ -130,7 +159,8 @@ export const ventas = z.object({
 const compra = z.object({
     idUsuario: z.number(),
     idProveedor: z.number(),
-    numeroCompra: z.number(),
+    idEstado: z.number(),
+    numeroCompra: z.string(),
     subTotal: z.number(),
     total: z.number(),
     DetalleCompra: z.array(detalleVenta)
@@ -255,6 +285,12 @@ const DataCompany = z.object({
     sitioWeb: z.string(),
 })
 
+const numberData = z.object({
+    id: number()
+})
+
+export type numberFormData = z.infer<typeof numberData>
+
 //Auth
 export type ResponseAuthentication = z.infer<typeof respuestaAutenticacion>
 
@@ -331,6 +367,10 @@ export type SaleData = z.infer<typeof datosVenta>
 
 //Datos Compras
 export type ComprasData = z.infer<typeof datosCompras>
+export const comprasSchema = z.array(listCompra)
+export type ListCompra = z.infer<typeof listCompra>
+export type DetalleListCompra = z.infer<typeof detalleListCompra>  
+export type DataDetalleCompra = z.infer<typeof dataDetalleCompra>
 
 //Proveedores
 export const proveedorSchema = z.array(proveedor)

@@ -35,10 +35,6 @@ export default function ConsultSales() {
 
     }, [data])
 
-    // console.log(ventas);
-    
-
-
     const handleChangeSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
     
         // if (Number(e.target.value) !== 0) {

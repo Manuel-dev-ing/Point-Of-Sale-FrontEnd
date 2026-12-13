@@ -46,7 +46,7 @@ export default function PaginationBack({pagina, setPagina, recordsPorPagina} : P
                         </button>
                     </li>
                     {arrNums.map((elemento) => (
-                        <li>
+                        <li key={elemento}>
                             <a key={elemento} className={`flex items-center justify-center cursor-pointer px-3 h-8 leading-tight ${elemento === pagina ? 'text-blue-600 bg-blue-50 hover:bg-blue-100' : 'text-gray-500 bg-white'}  border border-gray-300 hover:bg-gray-100 hover:text-gray-700`}
                             onClick={() => handleClickPagina(elemento)}>
                                 {elemento}
